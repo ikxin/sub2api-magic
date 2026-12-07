@@ -19,7 +19,7 @@
 
 ## 构建与同步
 
-2026-12-03 同步至官方 `main` 的 [`667902572`](https://github.com/Wei-Shaw/sub2api/commit/667902572f6d8a064dd29cbdd05609acc549f7d6)，版本号为 `v0.2.27`。
+2026-12-07 同步至官方 `main` 的 [`aa5d53fe8`](https://github.com/Wei-Shaw/sub2api/commit/aa5d53fe81509314f371d53e3b3aa6495ac88b00)，版本号为 `v0.2.28`。
 
 ```bash
 docker build --push -t ikxin/sub2api-magic:latest .
