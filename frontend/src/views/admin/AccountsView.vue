@@ -336,6 +336,7 @@
               :batched-usage-loading="usageBatchLoadingByAccountId[String(row.id)] === true"
               :request-batched-usage="isDesktopViewport ? queueBatchedUsage : null"
               @account-updated="handleAccountUpdated"
+              @account-error="handleAccountError"
               @usage-loaded="handleAccountUsageLoaded(row.id, $event)"
             />
           </template>
@@ -2338,6 +2339,15 @@ const handleProbeUpstreamBilling = async (account: Account) => {
 const handleAccountUpdated = (updatedAccount: Account) => {
   patchAccountInList(updatedAccount)
   enterAutoRefreshSilentWindow()
+}
+const handleAccountError = ({ id, message }: { id: number; message: string }) => {
+  const account = accounts.value.find(item => item.id === id)
+  if (!account) return
+  handleAccountUpdated({ ...account, status: 'error', schedulable: false, error_message: message })
+  // The default active filter removes the row together with its inline error.
+  if (!accounts.value.some(item => item.id === id)) {
+    appStore.showWarning(`${account.name} · ${t('admin.accounts.needsReauth')}`)
+  }
 }
 const syncUpstreamGroup = async (account: AccountListItem) => {
   if (syncingUpstreamGroup.has(account.id)) return
